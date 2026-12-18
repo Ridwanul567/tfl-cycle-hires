@@ -28,3 +28,48 @@ From 1st Feb 2026 to 31st May 2026:
 - Total duration (ms): int
 
 This data format was followed for CSV files from Feb 2026 to May 2026 (across 8 files).
+
+## Data Issues for 2022 to 2026 files
+
+### Difference between Columns
+##### 2022 -> 2026
+##### Columns Renamed
+- Rental Id : Number
+- Start Date: Start date
+- End Date: End date
+- StartStation Name: Start station
+- EndStation Name: End station
+- StartStation Id : Start station number
+- EndStation Id : End station number
+- Bike Id: Bike number
+- Duration : Total duration / Total duration (ms) ?
+
+##### New Columns
+
+- : Bike model
+
+##### Rental Id : Number
+Values seem consistent.
+
+##### Dates
+
+2022 uses template dd/mm/yyyy HH:MM e.g. 08/05/2022 20:20. <br>
+2026 uses template yyyy-mm-dd HH:MM e.g. 2026-02-14 23:58. 
+
+##### Station Names
+Values seem consistent.
+
+##### Station IDs
+
+2022 has maximum length 3 digit ids.<br>
+2026 uses consistent 6-digit ids, typically starting with 00.
+
+##### Bike IDs
+
+2022 has 1-5 digit ids ranging from 5 to 23053.<br>
+2026 uses consistent 5-digit ids ranging from 00004 to 90906.
+
+##### Duration
+
+2022 has general columns 'Duration' which seems to be measuring duration in seconds e.g. 1500.<br>
+2026 has 2 seperate columns for duration, one as a string in format such as 12m 30s, 5m 4s.
