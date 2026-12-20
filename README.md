@@ -62,7 +62,7 @@ Values seem consistent.
 ##### Station IDs
 
 2022 has maximum length 3 digit ids.<br>
-2026 uses consistent 6-digit ids, typically starting with 00.
+2026 uses consistent 6-digit ids, typically starting with 000.
 
 ##### Bike IDs
 
