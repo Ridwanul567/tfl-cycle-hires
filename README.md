@@ -73,3 +73,45 @@ Values seem consistent.
 
 2022 has general columns 'Duration' which seems to be measuring duration in seconds e.g. 1500.<br>
 2026 has 2 seperate columns for duration, one as a string in format such as 12m 30s, 5m 4s.
+
+## Cleaning Rules
+
+### New Columns
+
+- rental_id
+- start_date
+- end_date
+- start_station
+- end_station
+- bike_id
+- duration_mins 
+- bike_model
+
+station_id/number columns were dropped given all stations were uniquely determined by their names.
+
+#### Removing Repeated Rows
+
+No rows have a repeated rental_id. So, no repeated rows need removing.
+
+#### Removing Nulls
+
+No data had null other than the bike_model column. Thus, no data was removed due to it being null.
+
+#### Adding in bike_model to 2022 data using 2026 data
+
+25394 rows had bike_model updated from null.
+
+#### Removing hires with 0 duration (< 30s)
+
+15938 rows removed.  
+We are analysing journeys rather than economically how many hires are made. Hires with 0 duration are split into hires with different stations from start to end and those that have the same stations. Those with different stations are suspected to have incorrectly recorded the duration (seemingly impossible to travel that distance). This was 20 hires. The other hires are deemed as not journeys and irrelevant for the analysis.
+
+#### Removing hires to and from the same station under 5 minutes duration
+
+17418 rows removed.  
+These hires were similarly neglected given they are likely either one of 3 causes for these hires. The first is mistaken data, the second is a short joy ride and the third is a customer which hired to only change their mind before departing. Thus, these are sensibly removed given they are not journeys.
+
+#### Removing hires with large duration (> 8 hrs)
+
+3947 rows removed.  
+Some hires have extensively too large a duration for a standard tfl bike hire. The largest being ~52 days long. Consequently, suggesting that the highest duration a person can sensibly hire a tfl bike is 8 hours for a day activity, any data with duration greater than 8 hours is removed.
