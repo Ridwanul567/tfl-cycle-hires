@@ -115,3 +115,11 @@ These hires were similarly neglected given they are likely either one of 3 cause
 
 3947 rows removed.  
 Some hires have extensively too large a duration for a standard tfl bike hire. The largest being ~52 days long. Consequently, suggesting that the highest duration a person can sensibly hire a tfl bike is 8 hours for a day activity, any data with duration greater than 8 hours is removed.
+
+## Gold Stage - Answering Stakeholder Questions
+
+#### What data quality problems did you find, and how did you handle each one?
+
+#### How many rows did you drop or fix at each stage, and why?
+
+#### What would need to change to load next month's files?
