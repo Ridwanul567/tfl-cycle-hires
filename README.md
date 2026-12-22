@@ -29,7 +29,7 @@ From 1st Feb 2026 to 31st May 2026:
 
 This data format was followed for CSV files from Feb 2026 to May 2026 (across 8 files).
 
-## Data Issues for 2022 to 2026 files
+## Silver Stage - Data Issues for 2022, 2026 files
 
 ### Difference between Columns
 ##### 2022 -> 2026
@@ -120,6 +120,12 @@ Some hires have extensively too large a duration for a standard tfl bike hire. T
 
 #### What data quality problems did you find, and how did you handle each one?
 
+Answered in Silver Stage
+
 #### How many rows did you drop or fix at each stage, and why?
 
+Answered in Silver Stage
+
 #### What would need to change to load next month's files?
+
+Ideally, nothing unless next month's file changes from previous 2026 files.
