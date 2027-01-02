@@ -101,17 +101,17 @@ No data had null other than the bike_model column. Thus, no data was removed due
 
 25394 rows had bike_model updated from null.
 
-#### Removing hires with 0 duration (< 30s)
+#### Removing hires with 0 duration (< 30s) - DROP
 
 15938 rows removed.  
 We are analysing journeys rather than economically how many hires are made. Hires with 0 duration are split into hires with different stations from start to end and those that have the same stations. Those with different stations are suspected to have incorrectly recorded the duration (seemingly impossible to travel that distance). This was 20 hires. The other hires are deemed as not journeys and irrelevant for the analysis.
 
-#### Removing hires to and from the same station under 5 minutes duration
+#### Removing hires to and from the same station under 5 minutes duration - DROP
 
 17418 rows removed.  
 These hires were similarly neglected given they are likely either one of 3 causes for these hires. The first is mistaken data, the second is a short joy ride and the third is a customer which hired to only change their mind before departing. Thus, these are sensibly removed given they are not journeys.
 
-#### Removing hires with large duration (> 8 hrs)
+#### Removing hires with large duration (> 8 hrs) - DROP
 
 3947 rows removed.  
 Some hires have extensively too large a duration for a standard tfl bike hire. The largest being ~52 days long. Consequently, suggesting that the highest duration a person can sensibly hire a tfl bike is 8 hours for a day activity, any data with duration greater than 8 hours is removed.
@@ -129,3 +129,14 @@ Answered in Silver Stage
 #### What would need to change to load next month's files?
 
 Ideally, nothing unless next month's file changes from previous 2026 files.
+
+
+## Silver - Expectations
+
+- **required_id** - rental_id IS NOT NULL or ON VIOLATION FAIL UPDATE - all data requires a rental_id otherwise the data may be corrupted/invalid
+- **minimum_duration** - duration_mins > 0 ON VIOLATION DROP ROW - journeys must have a positive time duration (>30s)
+- **valid_dates** - end_date > start_date AND current_date >= end_date ON VIOLATION DROP ROW - a journey must end later than it started but, not after the current time.
+- **valid_station_names** - start_station IS NOT NULL AND end_station IS NOT NULL ON VIOLATION DROP ROW - station names are required to define a journey
+- **valid_bike_id** - bike_id IS NOT NULL ON VIOLATION DROP ROW - we should know which bike a journey used for a valid journey
+- **invalid_journey** - start_station != end_station OR duration_mins > 5 ON VIOLATION DROP ROW - journeys between the same station can't be 5 mins or less (not really a journey/joyride, more expected to be a mistake)
+- **maximum_duration** - duration_mins <= 480 ON VIOLATION DROP ROW - Journeys greater than 8hrs long suggest a problem occured during the journey (bike left elsewhere/accident)

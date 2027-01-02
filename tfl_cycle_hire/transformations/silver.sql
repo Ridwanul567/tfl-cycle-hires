@@ -1,4 +1,13 @@
 CREATE OR REFRESH MATERIALIZED VIEW tfl_lakehouse.silver_journeys
+(
+  CONSTRAINT required_id EXPECT (rental_id IS NOT NULL) ON VIOLATION FAIL UPDATE,
+  CONSTRAINT minimum_duration EXPECT (duration_mins > 0) ON VIOLATION DROP ROW,
+  CONSTRAINT valid_dates EXPECT (end_date > start_date AND current_date >= end_date) ON VIOLATION DROP ROW,
+  CONSTRAINT valid_station_names EXPECT (start_station IS NOT NULL AND end_station IS NOT NULL) ON VIOLATION DROP ROW,
+  CONSTRAINT valid_bike_id EXPECT (bike_id IS NOT NULL) ON VIOLATION DROP ROW,
+  CONSTRAINT invalid_journey EXPECT (start_station != end_station OR duration_mins > 5) ON VIOLATION DROP ROW,
+  CONSTRAINT maximum_duration EXPECT (duration_mins <= 480) ON VIOLATION DROP ROW
+)
 TBLPROPERTIES (
   'quality' = 'silver',
   'delta.columnMapping.mode' = 'name',
